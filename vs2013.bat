@@ -24,7 +24,7 @@ set CURRENT_DIRECTORY=%cd%
 set ARGUMENTS=%*
 
 cd /d %SCRIPT_DIRECTORY%
-rmdir /S/Q build
+rmdir /S/Q build/2013
 rmdir /S/Q lib
 
 cd bin

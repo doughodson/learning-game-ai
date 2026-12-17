@@ -3,7 +3,7 @@ group( "Libraries1" )
 -- bullet collision v2.81 revision 2613
 	project( "bullet_collision" )
 		kind( "StaticLib" )
-		location( "../build/projects/bullet_collision" )
+		location( "../build/" .. _ACTION .. "/projects/bullet_collision" )
 		buildoptions( {
 			"/wd\"4127\"", "/wd\"4100\"", "/wd\"4244\"", "/wd\"4702\"",
 			"/wd\"4512\"", "/wd\"4267\""
@@ -25,7 +25,7 @@ group( "Libraries1" )
 -- bullet dynamics v2.81 revision 2613
 	project( "bullet_dynamics" )
 		kind( "StaticLib" )
-		location( "../build/projects/bullet_dynamics" )
+		location( "../build/" .. _ACTION .. "/projects/bullet_dynamics" )
 		buildoptions( {
 			"/wd\"4127\"", "/wd\"4100\"", "/wd\"4244\"", "/wd\"4702\"",
 			"/wd\"4512\"", "/wd\"4267\"", "/wd\"4305\""
@@ -47,7 +47,7 @@ group( "Libraries1" )
 -- bullet linearmath v2.81 revision 2613
 	project( "bullet_linearmath" )
 		kind( "StaticLib" )
-		location( "../build/projects/bullet_linearmath" )
+		location( "../build/" .. _ACTION .."/projects/bullet_linearmath" )
 		buildoptions( {
 			"/wd\"4127\"", "/wd\"4245\"", "/wd\"4244\"", "/wd\"4267\"",
 			"/wd\"4701\""
@@ -64,14 +64,14 @@ group( "Libraries1" )
 -- detour v1.4 static library
 	project( "detour" )
 		kind( "StaticLib" )
-		location( "../build/projects/detour" )
+		location( "../build/" .. _ACTION .. "/projects/detour" )
 		files( { "../src/detour/include/**.h", "../src/detour/src/**.cpp" } )
 		defines( { "WIN32", "_CRT_SECURE_NO_WARNINGS" } )
 
 -- freeimage v3.15.4 static library
 	project( "freeimage" )
 		kind( "StaticLib" )
-		location( "../build/projects/freeimage" )
+		location( "../build/" .. _ACTION .. "/projects/freeimage" )
 		buildoptions( {
 			"/wd\"4100\"", "/wd\"4127\"", "/wd\"4189\"", "/wd\"4244\"",
 			"/wd\"4611\"", "/wd\"4389\"", "/wd\"4324\"", "/wd\"4702\"",
@@ -106,7 +106,7 @@ group( "Libraries1" )
 -- freetype v2.4.12 static library
 	project( "freetype" )
 		kind( "StaticLib" )
-		location( "../build/projects/freetype" )
+		location( "../build/" .. _ACTION .. "/projects/freetype" )
 		buildoptions( {
 			"/wd\"4100\"", "/wd\"4244\"", "/wd\"4245\"", "/wd\"4701\"",
 			"/wd\"4267\"", "/wd\"4324\"", "/wd\"4306\"", "/wd\"4703\""
@@ -169,7 +169,7 @@ group( "Libraries1" )
 -- gorilla_audio v0.3.0 static library
 	project( "gorilla_audio" )
 		kind( "StaticLib" )
-		location( "../build/projects/gorilla_audio" )
+		location( "../build/" .. _ACTION .. "/projects/gorilla_audio" )
 		includedirs( {
 			"../src/libogg/include/",
 			"../src/libvorbis/include/"
@@ -191,7 +191,7 @@ group( "Libraries1" )
 -- libjpeg 8d static library
 	project( "libjpeg" )
 		kind( "StaticLib" )
-		location( "../build/projects/libjpeg" )
+		location( "../build/" .. _ACTION .. "/projects/libjpeg" )
 		buildoptions( {
 			"/wd\"4100\"", "/wd\"4244\"", "/wd\"4127\"", "/wd\"4267\""
 		} )
@@ -201,14 +201,14 @@ group( "Libraries1" )
 -- libogg v1.3.1 static library
 	project( "libogg" )
 		kind( "StaticLib" )
-		location( "../build/projects/libogg" )
+		location( "../build/" .. _ACTION .. "/projects/libogg" )
 		files( { "../src/libogg/include/**.h", "../src/libogg/src/**.c" } )
 		defines( { "WIN32" } )
 
 -- libopenjpeg v1.5.1 static library
 	project( "libopenjpeg" )
 		kind( "StaticLib" )
-		location( "../build/projects/libopenjpeg" )
+		location( "../build/" .. _ACTION .. "/projects/libopenjpeg" )
 		buildoptions( {
 			"/wd\"4100\"", "/wd\"4244\"", "/wd\"4127\"", "/wd\"4267\"",
 			"/wd\"4701\"", "/wd\"4706\""
@@ -222,7 +222,7 @@ group( "Libraries1" )
 -- libpng v1.5.13 static library
 	project( "libpng" )
 		kind( "StaticLib" )
-		location( "../build/projects/libpng" )
+		location( "../build/" .. _ACTION .. "/projects/libpng" )
 		buildoptions( { "/wd\"4127\"" } )
 		includedirs( { "../src/zlib/include/" } )
 		files( { "../src/libpng/include/**.h", "../src/libpng/src/**.c" } )
@@ -231,7 +231,7 @@ group( "Libraries1" )
 -- libraw v1.5.13 static library
 	project( "libraw" )
 		kind( "StaticLib" )
-		location( "../build/projects/libraw" )
+		location( "../build/" .. _ACTION .. "/projects/libraw" )
 		buildoptions( {
 			"/wd\"4244\"", "/wd\"4189\"", "/wd\"4101\"", "/wd\"4706\"",
 			"/wd\"4100\"", "/wd\"4018\"", "/wd\"4305\"", "/wd\"4309\"",
@@ -250,7 +250,7 @@ group( "Libraries1" )
 -- libtiff4 v4.0.3 static library
 	project( "libtiff4" )
 		kind( "StaticLib" )
-		location( "../build/projects/libtiff4" )
+		location( "../build/" .. _ACTION .. "/projects/libtiff4" )
 		buildoptions( {
 			"/wd\"4127\"", "/wd\"4244\"", "/wd\"4706\"", "/wd\"4702\"",
 			"/wd\"4701\"", "/wd\"4018\"", "/wd\"4306\"", "/wd\"4305\"",
@@ -266,7 +266,7 @@ group( "Libraries1" )
 -- libvorbis v1.3.4 static library
 	project( "libvorbis" )
 		kind( "StaticLib" )
-		location( "../build/projects/libvorbis" )
+		location( "../build/" .. _ACTION .. "/projects/libvorbis" )
 		includedirs( { "../src/libogg/include/" } )
 		buildoptions( {
 			"/wd\"4244\"", "/wd\"4127\"", "/wd\"4706\"", "/wd\"4305\"",
@@ -284,7 +284,7 @@ group( "Libraries1" )
 -- lua v5.1.5 static library
 	project( "lua" )
 		kind( "StaticLib" )
-		location( "../build/projects/lua" )
+		location( "../build/" .. _ACTION .. "/projects/lua" )
 		buildoptions( {
 			"/wd\"4244\"", "/wd\"4702\"", "/wd\"4324\"", "/wd\"4334\""
 		} )
@@ -298,7 +298,7 @@ group( "Libraries1" )
 -- ogre3d v1.8.1 static library
 	project( "ogre3d" )
 		kind( "StaticLib" )
-		location( "../build/projects/ogre3d" )
+		location( "../build/" .. _ACTION .. "/projects/ogre3d" )
 		pchheader( "OgreStableHeaders.h" )
 		pchsource( "../src/ogre3d/src/OgrePrecompiledHeaders.cpp" )
 		buildoptions( {
@@ -341,7 +341,7 @@ group( "Libraries1" )
 -- ogre3d direct3d9 plugin v1.8.1 static library
 	project( "ogre3d_direct3d9" )
 		kind( "StaticLib" )
-		location( "../build/projects/ogre3d_direct3d9" )
+		location( "../build/" .. _ACTION .. "/projects/ogre3d_direct3d9" )
 		includedirs( { "../src/ogre3d/include/" } )
 		buildoptions( {
 			"/wd\"4100\"", "/wd\"4189\"", "/wd\"4018\"", "/wd\"4193\"",
@@ -365,7 +365,7 @@ group( "Libraries1" )
 -- ogre3d gorilla ui "master" static library
 	project( "ogre3d_gorilla" )
 		kind( "StaticLib" )
-		location( "../build/projects/ogre3d_gorilla" )
+		location( "../build/" .. _ACTION .. "/projects/ogre3d_gorilla" )
 		includedirs( { "../src/" } )
 		buildoptions( {
 			"/Zm198"
@@ -380,7 +380,7 @@ group( "Libraries1" )
 -- ogre3d particlefx plugin v1.8.1 static library
 	project( "ogre3d_particlefx" )
 		kind( "StaticLib" )
-		location( "../build/projects/ogre3d_particlefx" )
+		location( "../build/" .. _ACTION .. "/projects/ogre3d_particlefx" )
 		includedirs( { "../src/ogre3d/include/" } )
 		buildoptions( {
 			"/wd\"4100\"", "/wd\"4189\"", "/wd\"4018\"", "/wd\"4193\"",
@@ -404,7 +404,7 @@ group( "Libraries1" )
 -- ogre3d procedural v0.2 static library
 	project( "ogre3d_procedural" )
 		kind( "StaticLib" )
-		location( "../build/projects/ogre3d_procedural" )
+		location( "../build/" .. _ACTION .. "/projects/ogre3d_procedural" )
 		pchheader( "ProceduralStableHeaders.h" )
 		pchsource( "../src/ogre3d_procedural/src/ProceduralPrecompiledHeaders.cpp" )
 		includedirs( { "../src/ogre3d/include/" } )
@@ -422,7 +422,7 @@ group( "Libraries1" )
 -- ois v1.3 static library
 	project( "ois" )
 		kind( "StaticLib" )
-		location( "../build/projects/ois" )
+		location( "../build/" .. _ACTION .. "/projects/ois" )
 		buildoptions( {
 			"/wd\"4512\"", "/wd\"4100\"", "/wd\"4189\""
 		} )
@@ -434,7 +434,7 @@ group( "Libraries1" )
 -- openexr v1.5.13 static library
 	project( "openexr" )
 		kind( "StaticLib" )
-		location( "../build/projects/openexr" )
+		location( "../build/" .. _ACTION .. "/projects/openexr" )
 		buildoptions( {
 			"/wd\"4244\"", "/wd\"4305\"", "/wd\"4100\"", "/wd\"4127\"",
 			"/wd\"4245\"", "/wd\"4512\"", "/wd\"4706\"", "/wd\"4267\"",
@@ -456,7 +456,7 @@ group( "Libraries1" )
 -- opensteer revision 190 static library
 	project( "opensteer" )
 		kind( "StaticLib" )
-		location( "../build/projects/opensteer" )
+		location( "../build/" .. _ACTION .. "/projects/opensteer" )
 		buildoptions( { "/wd\"4701\"", "/wd\"4244\"", "/wd\"4100\"" } )
 		files( {
 			"../src/opensteer/include/**.h",
@@ -468,14 +468,14 @@ group( "Libraries1" )
 -- recast v1.4 static library
 	project( "recast" )
 		kind( "StaticLib" )
-		location( "../build/projects/recast" )
+		location( "../build/" .. _ACTION .. "/projects/recast" )
 		files( { "../src/recast/include/**.h", "../src/recast/src/**.cpp" } )
 		defines( { "WIN32", "_CRT_SECURE_NO_WARNINGS" } )
 
 -- zlib v1.2.8 static library
 	project( "zlib" )
 		kind( "StaticLib" )
-		location( "../build/projects/zlib" )
+		location( "../build/" .. _ACTION .. "/projects/zlib" )
 		buildoptions( {
 			"/wd\"4131\"", "/wd\"4996\"", "/wd\"4244\"", "/wd\"4127\""
 		} )
@@ -485,7 +485,7 @@ group( "Libraries1" )
 -- zziplib v0.13.62 static library
 	project( "zzip" )
 		kind( "StaticLib" )
-		location( "../build/projects/zzip" )
+		location( "../build/" .. _ACTION .. "/projects/zzip" )
 		buildoptions( {
 			"/wd\"4127\"", "/wd\"4996\"", "/wd\"4706\"", "/wd\"4244\"",
 			"/wd\"4267\"", "/wd\"4028\"", "/wd\"4305\""

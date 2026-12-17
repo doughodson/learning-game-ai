@@ -1,7 +1,7 @@
 local function CreateSandboxProject( projectName )
 	project( projectName )
 		kind( "WindowedApp" )
-		location( "../build/projects/%{prj.name}" )
+		location( "../build/" .. _ACTION .. "/projects/%{prj.name}" )
 		debugdir( "$(OutDir)" )
 -- increase precompiled header allocation limit
 		buildoptions( { "/Zm256" } )
@@ -50,22 +50,22 @@ local function CreateSandboxProject( projectName )
 			linkoptions( "OgreWin32Resources.res" )
 		configuration( { "windows", "x32", "Debug" } )
 			libdirs( {
-				"\"../build/projects/ogre3d/obj/x32/Debug\"",
+				"\"../build/" .. _ACTION .. "/projects/ogre3d/obj/x32/Debug\"",
 				"\"$(DXSDK_DIR)/Lib/x86\"",
 			} )
 		configuration( { "windows", "x32", "Release" } )
 			libdirs( {
-				"\"../build/projects/ogre3d/obj/x32/Release\"",
+				"\"../build/" .. _ACTION .. "/projects/ogre3d/obj/x32/Release\"",
 				"\"$(DXSDK_DIR)/Lib/x86\"",
 			} )
 		configuration( { "windows", "x64", "Debug" } )
 			libdirs( {
-				"\"../build/projects/ogre3d/obj/x64/Debug\"",
+				"\"../build/" .. _ACTION .. "/projects/ogre3d/obj/x64/Debug\"",
 				"\"$(DXSDK_DIR)/Lib/x64\""
 			} )
 		configuration( { "windows", "x64", "Release" } )
 			libdirs( {
-				"\"../build/projects/ogre3d/obj/x64/Release\"",
+				"\"../build/" .. _ACTION .. "/projects/ogre3d/obj/x64/Release\"",
 				"\"$(DXSDK_DIR)/Lib/x64\""
 			} )
 		configuration( "*" )
@@ -91,7 +91,7 @@ end
     group( "Framework" )
 	project( "demo_framework" )
 		kind( "StaticLib" )
-		location( "../build/projects/demo_framework" )
+		location( "../build/" .. _ACTION .. "/projects/demo_framework" )
 		pchheader( "PrecompiledHeaders.h" )
 		pchsource( "../src/demo_framework/src/PrecompiledHeaders.cpp" )
 		buildoptions( { "/Zm256" } )

@@ -1,5 +1,5 @@
 solution( "Learning Game AI Programming" )
-	location( "../build/" )
+	location( "../build/" .. _ACTION )
 	configurations( { "Debug", "Release" } )
 	platforms( { "x32", "x64" } )
 
