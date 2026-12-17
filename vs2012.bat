@@ -33,6 +33,6 @@ del /S/Q *.log *.pdb *.exe *.idb
 cd ..
 
 echo on
-tools\premake\premake5 --os=windows --file=premake/premake.lua vs2012 %ARGUMENTS%
+tools\premake\premake5-orig --os=windows --file=premake/premake.lua vs2012 %ARGUMENTS%
 
 cd /d %CURRENT_DIRECTORY%
