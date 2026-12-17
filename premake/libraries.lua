@@ -1,3 +1,5 @@
+group( "Libraries1" )
+
 -- bullet collision v2.81 revision 2613
 	project( "bullet_collision" )
 		kind( "StaticLib" )

@@ -33,6 +33,6 @@ del /S/Q *.log *.pdb *.exe *.idb
 cd ..
 
 echo on
-tools\premake\premake5-orig --os=windows --file=premake/premake.lua vs2013 %ARGUMENTS%
+tools\premake\premake5-orig --os=windows --file=premake/learning-game-ai.lua vs2013 %ARGUMENTS%
 
 cd /d %CURRENT_DIRECTORY%

@@ -1,3 +1,4 @@
+group( "Demos" )
 -- All demo projects share the same configuration.
 local function CreateSandboxProject( projectName )
 	project( projectName )
