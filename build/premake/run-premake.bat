@@ -24,15 +24,13 @@ set CURRENT_DIRECTORY=%cd%
 set ARGUMENTS=%*
 
 cd /d %SCRIPT_DIRECTORY%
-rmdir /S/Q build/2013
-rmdir /S/Q lib
+rmdir /S/Q ../2013
+rmdir /S/Q ../../lib
 
-cd bin
-del /S/Q *.log *.pdb *.exe *.idb
-
-cd ..
+rem cd ../../bin
+rem del /S/Q *.log *.pdb *.exe *.idb
 
 echo on
-tools\premake\premake5-orig --os=windows --file=premake/learning-game-ai.lua vs2013 %ARGUMENTS%
+premake5-orig --os=windows --file=learning-game-ai.lua vs2013 %ARGUMENTS%
 
-cd /d %CURRENT_DIRECTORY%
+rem cd /d %CURRENT_DIRECTORY%
