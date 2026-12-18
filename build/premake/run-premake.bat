@@ -1,36 +1,10 @@
-@REM Copyright (c) 2013 David Young dayoung@goliathdesigns.com
-@REM 
-@REM This software is provided 'as-is', without any express or implied
-@REM warranty. In no event will the authors be held liable for any damages
-@REM arising from the use of this software.
-@REM 
-@REM Permission is granted to anyone to use this software for any purpose,
-@REM including commercial applications, and to alter it and redistribute it
-@REM freely, subject to the following restrictions:
-@REM 
-@REM  1. The origin of this software must not be misrepresented; you must not
-@REM  claim that you wrote the original software. If you use this software
-@REM  in a product, an acknowledgment in the product documentation would be
-@REM  appreciated but is not required.
-@REM 
-@REM  2. Altered source versions must be plainly marked as such, and must not be
-@REM  misrepresented as being the original software.
-@REM 
-@REM  3. This notice may not be removed or altered from any source
-@REM  distribution.
-@echo off
 set SCRIPT_DIRECTORY=%~dp0
 set CURRENT_DIRECTORY=%cd%
 set ARGUMENTS=%*
 
-cd /d %SCRIPT_DIRECTORY%
-rmdir /S/Q ../2013
-rmdir /S/Q ../../lib
+rmdir /S/Q ..\vs2013
+rmdir /S/Q ..\..\lib\
 
-rem cd ../../bin
-rem del /S/Q *.log *.pdb *.exe *.idb
+del /S/Q ..\..\bin\*.log ..\..\bin\*.pdb ..\..\bin\*.exe ..\..\bin\*.idb
 
-echo on
 premake5-orig --os=windows --file=learning-game-ai.lua vs2013 %ARGUMENTS%
-
-rem cd /d %CURRENT_DIRECTORY%
