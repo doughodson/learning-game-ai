@@ -3,11 +3,21 @@ workspace( "Learning Game AI Programming" )
 	configurations( { "Debug", "Release" } )
 	platforms( { "x32", "x64" } )
 
--- configuration shared between all projects
+    -- shared between all projects
 	language( "C++" )
 	includedirs( { "../../src/%{prj.name}/include/" } )
     warnings( "Extra" )
-	flags( {
+	-- replaces flags
+	fatalwarnings { "All" }
+    multiprocessorcompile "On"
+	editandcontinue "Off"
+    implicitlink "Off"
+    useimportlib "Off"
+	incrementallink "Off"
+    minimalrebuild "Off"
+    staticruntime "On"
+
+	--[[flags( {
 		"FatalWarnings",
 		"MultiProcessorCompile",
 		"NoEditAndContinue",
@@ -17,6 +27,7 @@ workspace( "Learning Game AI Programming" )
 		"NoMinimalRebuild",
 		"StaticRuntime"
 	} )
+	]]--
 	vpaths( {
 		["include/*"] = {
 			"../../src/%{prj.name}/include/**.h",
@@ -41,11 +52,13 @@ workspace( "Learning Game AI Programming" )
 -- solution configuration specific configurations
 	filter( "Debug" )
 -- debug symbols
-		flags( { "Symbols" } )
+		--flags( { "Symbols" } )
+		symbols "On"
 	filter( "Release" )
 -- optimized build
 		optimize( "Full" )
-		flags( { "Symbols" } )
+		--flags( { "Symbols" } )
+		symbols "On"
 		defines( { "NDEBUG" } )
 	filter( "*" )
 

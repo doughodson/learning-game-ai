@@ -121,7 +121,8 @@ group( "Libraries1" )
 		filter( {
 			"../../src/freetype/src/**.c"
 		} )
-		flags( "ExcludeFromBuild" )
+		--flags( "ExcludeFromBuild" )
+		excludefrombuild "On"
 		filter( {
 			"**/autofit.c or " ..
 			"**/bdf.c or " ..
@@ -163,7 +164,8 @@ group( "Libraries1" )
 			"**/type42.c or " ..
 			"**/winfnt.c"
 		} )
-		removeflags( "ExcludeFromBuild" )
+		--removeflags( "ExcludeFromBuild" )
+		excludefrombuild "Off"
 		filter( "*" )
 
 -- gorilla_audio v0.3.0 static library
@@ -184,7 +186,8 @@ group( "Libraries1" )
 			"../../src/gorilla_audio/src/**.c"
 		} )
 		filter( { "**/ga_openal.c" } )
-		flags( "ExcludeFromBuild" )
+		--flags( "ExcludeFromBuild" )
+		excludefrombuild "On"
 		filter( "*" )
 		defines( { "ENABLE_XAUDIO2", "WIN32" } )
 
@@ -277,7 +280,8 @@ group( "Libraries1" )
 			"**/psytune.c or " ..
 			"**/tone.c"
 		} )
-		flags( "ExcludeFromBuild" )
+		--flags( "ExcludeFromBuild" )
+		excludefrombuild "On"
 		filter( "*" )
 		defines( { "WIN32", "_CRT_SECURE_NO_WARNINGS" } )
 
@@ -324,9 +328,11 @@ group( "Libraries1" )
 			"../../src/ogre3d/resources/**.bmp"
 		} )
 		filter( "**/Ogre*.cpp" )
-		flags( "ExcludeFromBuild" )
+		--flags( "ExcludeFromBuild" )
+		excludefrombuild "On"
 		filter( "**/OgrePrecompiledHeaders.cpp" )
-		removeflags( "ExcludeFromBuild" )
+		--removeflags( "ExcludeFromBuild" )
+		excludefrombuild "Off"
 		filter( "*" )
 		defines( {
 			"WIN32",
@@ -358,7 +364,8 @@ group( "Libraries1" )
 			"../../src/ogre3d_direct3d9/src/**.cpp"
 		} )
 		filter( "**/Ogre*.cpp" )
-		flags( "ExcludeFromBuild" )
+		--flags( "ExcludeFromBuild" )
+		excludefrombuild "On"
 		filter( "*" )
 		defines( { "WIN32", "_CRT_SECURE_NO_WARNINGS" } )
 
@@ -393,11 +400,12 @@ group( "Libraries1" )
 			buildoptions( { "/I \"$(DXSDK_DIR)/Include/\"" } )
 		filter( "*" )
 		files( {
-			"../../src/ogre3d_particlefx/include/**.h",+
+			"../../src/ogre3d_particlefx/include/**.h",
 			"../../src/ogre3d_particlefx/src/**.cpp"
 		} )
 		filter( "**/Ogre*.cpp" )
-			flags( "ExcludeFromBuild" )
+			--flags( "ExcludeFromBuild" )
+			excludefrombuild "On"
 		filter( "*" )
 		defines( { "WIN32", "_CRT_SECURE_NO_WARNINGS" } )
 
