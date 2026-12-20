@@ -118,11 +118,11 @@ group( "Libraries1" )
 			"../../src/freetype/include/**.h",
 			"../../src/freetype/src/**.c"
 		} )
-		configuration( {
+		filter( {
 			"../../src/freetype/src/**.c"
 		} )
 		flags( "ExcludeFromBuild" )
-		configuration( {
+		filter( {
 			"**/autofit.c or " ..
 			"**/bdf.c or " ..
 			"**/cff.c or " ..
@@ -164,7 +164,7 @@ group( "Libraries1" )
 			"**/winfnt.c"
 		} )
 		removeflags( "ExcludeFromBuild" )
-		configuration( "*" )
+		filter( "*" )
 
 -- gorilla_audio v0.3.0 static library
 	project( "gorilla_audio" )
@@ -183,9 +183,9 @@ group( "Libraries1" )
 			"../../src/gorilla_audio/include/**.h",
 			"../../src/gorilla_audio/src/**.c"
 		} )
-		configuration( { "**/ga_openal.c" } )
+		filter( { "**/ga_openal.c" } )
 		flags( "ExcludeFromBuild" )
-		configuration( "*" )
+		filter( "*" )
 		defines( { "ENABLE_XAUDIO2", "WIN32" } )
 
 -- libjpeg 8d static library
@@ -273,12 +273,12 @@ group( "Libraries1" )
 			"/wd\"4267\""
 		} )
 		files( { "../../src/libvorbis/include/**.h", "../../src/libvorbis/src/**.c" } )
-		configuration( {
+		filter( {
 			"**/psytune.c or " ..
 			"**/tone.c"
 		} )
 		flags( "ExcludeFromBuild" )
-		configuration( "*" )
+		filter( "*" )
 		defines( { "WIN32", "_CRT_SECURE_NO_WARNINGS" } )
 
 -- lua v5.1.5 static library
@@ -323,11 +323,11 @@ group( "Libraries1" )
 			"../../src/ogre3d/resources/**.ico",
 			"../../src/ogre3d/resources/**.bmp"
 		} )
-		configuration( "**/Ogre*.cpp" )
+		filter( "**/Ogre*.cpp" )
 		flags( "ExcludeFromBuild" )
-		configuration( "**/OgrePrecompiledHeaders.cpp" )
+		filter( "**/OgrePrecompiledHeaders.cpp" )
 		removeflags( "ExcludeFromBuild" )
-		configuration( "*" )
+		filter( "*" )
 		defines( {
 			"WIN32",
 			"_CRT_SECURE_NO_WARNINGS",
@@ -350,16 +350,16 @@ group( "Libraries1" )
 			"/Zm198"
 		} )
 		linkoptions ( { "/ignore:\"4221\"" } )
-		configuration( "windows" )
+		filter( "windows" )
 		buildoptions( { "/I \"$(DXSDK_DIR)/Include/\"" } )
-		configuration( "*" )
+		filter( "*" )
 		files( {
 			"../../src/ogre3d_direct3d9/include/**.h",
 			"../../src/ogre3d_direct3d9/src/**.cpp"
 		} )
-		configuration( "**/Ogre*.cpp" )
+		filter( "**/Ogre*.cpp" )
 		flags( "ExcludeFromBuild" )
-		configuration( "*" )
+		filter( "*" )
 		defines( { "WIN32", "_CRT_SECURE_NO_WARNINGS" } )
 
 -- ogre3d gorilla ui "master" static library
@@ -370,7 +370,7 @@ group( "Libraries1" )
 		buildoptions( {
 			"/Zm198"
 		} )
-		configuration( "*" )
+		filter( "*" )
 		files( {
 			"../../src/ogre3d_gorilla/include/**.h",
 			"../../src/ogre3d_gorilla/src/**.cpp"
@@ -389,16 +389,16 @@ group( "Libraries1" )
 			"/Zm198"
 		} )
 		linkoptions ( { "/ignore:\"4221\"" } )
-		configuration( "windows" )
+		filter( "windows" )
 			buildoptions( { "/I \"$(DXSDK_DIR)/Include/\"" } )
-		configuration( "*" )
+		filter( "*" )
 		files( {
-			"../../src/ogre3d_particlefx/include/**.h",
+			"../../src/ogre3d_particlefx/include/**.h",+
 			"../../src/ogre3d_particlefx/src/**.cpp"
 		} )
-		configuration( "**/Ogre*.cpp" )
+		filter( "**/Ogre*.cpp" )
 			flags( "ExcludeFromBuild" )
-		configuration( "*" )
+		filter( "*" )
 		defines( { "WIN32", "_CRT_SECURE_NO_WARNINGS" } )
 
 -- ogre3d procedural v0.2 static library
@@ -426,9 +426,9 @@ group( "Libraries1" )
 		buildoptions( {
 			"/wd\"4512\"", "/wd\"4100\"", "/wd\"4189\""
 		} )
-		configuration( "windows" )
+		filter( "windows" )
 			buildoptions( { "/I \"$(DXSDK_DIR)/Include/\"" } )
-		configuration( "*" )
+		filter( "*" )
 		files( { "../../src/ois/include/**.h", "../../src/ois/src/**.cpp" } )
 
 -- openexr v1.5.13 static library

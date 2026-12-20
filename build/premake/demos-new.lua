@@ -35,7 +35,7 @@ local function CreateSandboxProject( projectName )
 			"zlib",
 			"zzip"
 		} )
-		configuration( { "windows" } )
+		filter( { "windows" } )
 -- add the directx include directory
 			buildoptions( { "/I \"$(DXSDK_DIR)/Include/\"" } )
 -- link against directx libraries
@@ -48,27 +48,27 @@ local function CreateSandboxProject( projectName )
 			} )
 -- static linking against ogre requires linking against ogre's resource file
 			linkoptions( "OgreWin32Resources.res" )
-		configuration( { "windows", "x32", "Debug" } )
+		filter( { "windows", "x32", "Debug" } )
 			libdirs( {
 				"\"../" .. _ACTION .. "/projects/ogre3d/obj/x32/Debug\"",
 				"\"$(DXSDK_DIR)/Lib/x86\"",
 			} )
-		configuration( { "windows", "x32", "Release" } )
+		filter( { "windows", "x32", "Release" } )
 			libdirs( {
 				"\"../" .. _ACTION .. "/projects/ogre3d/obj/x32/Release\"",
 				"\"$(DXSDK_DIR)/Lib/x86\"",
 			} )
-		configuration( { "windows", "x64", "Debug" } )
+		filter( { "windows", "x64", "Debug" } )
 			libdirs( {
 				"\"../" .. _ACTION .. "/projects/ogre3d/obj/x64/Debug\"",
 				"\"$(DXSDK_DIR)/Lib/x64\""
 			} )
-		configuration( { "windows", "x64", "Release" } )
+		filter( { "windows", "x64", "Release" } )
 			libdirs( {
 				"\"../" .. _ACTION .. "/projects/ogre3d/obj/x64/Release\"",
 				"\"$(DXSDK_DIR)/Lib/x64\""
 			} )
-		configuration( "*" )
+		filter( "*" )
 		includedirs( {
 			"../../src/",
 			"../../src/bullet_collision/include/",

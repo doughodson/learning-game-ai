@@ -1,4 +1,4 @@
-solution( "Learning Game AI Programming" )
+workspace( "Learning Game AI Programming" )
 	location( "../" .. _ACTION )
 	configurations( { "Debug", "Release" } )
 	platforms( { "x32", "x64" } )
@@ -32,59 +32,59 @@ solution( "Learning Game AI Programming" )
 	} )
 
 -- platform(windows/linux) specific configurations
-	configuration( "windows" )
+	filter( "windows" )
 -- fatal linker warnings
 		linkoptions ( { "/WX" } )
-	configuration( "linux" )
-	configuration( "*" )
+	filter( "linux" )
+	filter( "*" )
 
 -- solution configuration specific configurations
-	configuration( "Debug" )
+	filter( "Debug" )
 -- debug symbols
 		flags( { "Symbols" } )
-	configuration( "Release" )
+	filter( "Release" )
 -- optimized build
 		optimize( "Full" )
 		flags( { "Symbols" } )
 		defines( { "NDEBUG" } )
-	configuration( "*" )
+	filter( "*" )
 
 -- platform configurations
-	configuration( "x32" )
+	filter( "x32" )
 		vectorextensions( "SSE" )
 		vectorextensions( "SSE2" )
 -- build for x86-32bit machines
 		linkoptions( "/MACHINE:X86" )
-	configuration( "x64" )
+	filter( "x64" )
 -- build for x86-64bit machine
 		linkoptions( "/MACHINE:X64" )
-	configuration( "*" )
+	filter( "*" )
 
 -- configurations for executables
-	configuration( { "ConsoleApp or WindowedApp", "x32", "Debug" } )
+	filter( { "ConsoleApp or WindowedApp", "x32", "Debug" } )
 		targetdir( "../../bin/x32/debug" )
 		libdirs( { "../../lib/x32/debug" } )
-	configuration( { "ConsoleApp or WindowedApp", "x32", "Release" } )
+	filter( { "ConsoleApp or WindowedApp", "x32", "Release" } )
 		targetdir( "../../bin/x32/release" )
 		libdirs( { "../../lib/x32/release" } )
-	configuration( { "ConsoleApp or WindowedApp", "x64", "Debug" } )
+	filter( { "ConsoleApp or WindowedApp", "x64", "Debug" } )
 		targetdir( "../../bin/x64/debug" )
 		libdirs( { "../../lib/x64/debug" } )
-	configuration( { "ConsoleApp or WindowedApp", "x64", "Release" } )
+	filter( { "ConsoleApp or WindowedApp", "x64", "Release" } )
 		targetdir( "../../bin/x64/release" )
 		libdirs( { "../../lib/x64/release" } )
-	configuration( "*" )
+	filter( "*" )
 
 -- configurations for static libraries
-	configuration( { "StaticLib", "x32", "Debug" } )
+	filter( { "StaticLib", "x32", "Debug" } )
 		targetdir( "../../lib/x32/debug" )
-	configuration( { "StaticLib", "x32", "Release" } )
+	filter( { "StaticLib", "x32", "Release" } )
 		targetdir( "../../lib/x32/release" )
-	configuration( { "StaticLib", "x64", "Debug" } )
+	filter( { "StaticLib", "x64", "Debug" } )
 		targetdir( "../../lib/x64/debug" )
-	configuration( { "StaticLib", "x64", "Release" } )
+	filter( { "StaticLib", "x64", "Release" } )
 		targetdir( "../../lib/x64/release" )
-	configuration( "*")
+	filter( "*")
 
 --------------------------------------------------------------------------------
 -- Demo application definitions
