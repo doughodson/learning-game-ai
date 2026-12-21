@@ -1,4 +1,4 @@
-group( "Libraries1" )
+group( "Libraries" )
 
 -- bullet collision v2.81 revision 2613
 	project( "bullet_collision" )
